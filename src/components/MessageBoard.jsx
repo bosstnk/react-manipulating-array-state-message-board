@@ -5,6 +5,7 @@ function MessageBoard() {
   const [message,setMessage] = useState("")
   function handleMessage() {
     setMessageList([...messageList,message])
+    setMessage("")
   }
 
   function deleteMessage(messageIndex) {
@@ -29,12 +30,12 @@ function MessageBoard() {
         </label>
         <button className="submit-message-button" onClick={handleMessage}>Submit</button>
       </div>
-      {messageList.map((message,index) => {
+      {messageList.map((message,messageIndex) => {
         return(
           <div class="board">
           <div className="message">
               <h1>{message}</h1>
-              <button className="delete-button" onClick={deleteMessage}>x</button>
+              <button className="delete-button" onClick={() => deleteMessage(messageIndex)}>x</button>
           </div>
         </div>
         )
